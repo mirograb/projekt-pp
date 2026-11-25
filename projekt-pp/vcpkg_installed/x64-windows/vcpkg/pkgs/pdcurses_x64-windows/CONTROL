@@ -1,0 +1,7 @@
+Package: pdcurses
+Version: 3.9
+Port-Version: 7
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 82f8d6c23f79a9203be4f60fd5390b8926a30b6fcd9c815b68acd74c728fdcd7
+Description: Public Domain Curses - a curses library for environments that don't fit the termcap/terminfo model.

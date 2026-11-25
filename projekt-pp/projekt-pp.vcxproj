@@ -70,6 +70,12 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Label="Vcpkg">
+    <VcpkgEnableManifest>true</VcpkgEnableManifest>
+  </PropertyGroup>
+  <PropertyGroup Label="Vcpkg" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <VcpkgTriplet>x64-windows</VcpkgTriplet>
+  </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
@@ -139,7 +145,26 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="projekt-pp.cpp" />
+    <ClCompile Include="config.c" />
+    <ClCompile Include="intersection.c" />
+    <ClCompile Include="main.c" />
+    <ClCompile Include="queue.c" />
+    <ClCompile Include="savestate.c" />
+    <ClCompile Include="scenario.c" />
+    <ClCompile Include="simulation.c" />
+    <ClCompile Include="stats.c" />
+    <ClCompile Include="ui.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="config.h" />
+    <ClInclude Include="intersection.h" />
+    <ClInclude Include="queue.h" />
+    <ClInclude Include="savestate.h" />
+    <ClInclude Include="scenario.h" />
+    <ClInclude Include="simulation.h" />
+    <ClInclude Include="stats.h" />
+    <ClInclude Include="ui.h" />
+    <ClInclude Include="vehicle.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
