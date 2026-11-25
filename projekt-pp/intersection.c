@@ -35,6 +35,28 @@ int lane_release_vehicle(Lane* lane, int step, Vehicle* out) {
 	return released;
 }
 
-int  road_init(Road* road, Direction dir, int lane_count) {
+int road_init(Road* road, Direction dir, int lane_count) {
+	if (lane_count < 1 || lane_count > MAX_LANES) {
+		return 0;
+	}
 
+	road->direction = dir;
+	road->lane_count = lane_count;
+
+	for (int i = 0; i < lane_count; i++) {
+		lane_init(&road->lanes[i]);
+	}
+
+	return 1;
+}
+
+int road_choose_lane(const Road* road) {
+	int best_lane = 0;
+	for (int i = 1; i < road->lane_count; i++)
+	{
+		if (queue_size(&road->lanes[i].queue) < queue_size(&road->lanes[best_lane].queue)) {
+			best_lane = i;
+		}
+	}
+	return best_lane;
 }
