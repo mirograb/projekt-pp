@@ -154,6 +154,7 @@
     <ClCompile Include="simulation.c" />
     <ClCompile Include="stats.c" />
     <ClCompile Include="Test_intersection.c" />
+    <ClCompile Include="Test_simulation.c" />
     <ClCompile Include="ui.c" />
   </ItemGroup>
   <ItemGroup>

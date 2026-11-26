@@ -10,7 +10,7 @@ typedef enum {
     DIR_EAST,
     DIR_SOUTH,
     DIR_WEST,
-    DIR_COUNT // liczba wlotów  
+    DIR_COUNT // liczba wlotów (łączna)  
 } Direction;
 
 typedef struct {
@@ -29,8 +29,8 @@ typedef struct {
 
 
 typedef enum {
-    PHASE_NS = 0,   // zielone dla N i S
-    PHASE_EW,       // zielone dla E i W
+    PHASE_NS = 0,   // zielone dla Północ i Południe
+    PHASE_EW,       // zielone dla Wschód i Zachód
     PHASE_COUNT
 } Phase;
 

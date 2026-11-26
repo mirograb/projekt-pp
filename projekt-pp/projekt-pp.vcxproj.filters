@@ -51,6 +51,9 @@
     <ClCompile Include="Test_intersection.c">
       <Filter>Tests</Filter>
     </ClCompile>
+    <ClCompile Include="Test_simulation.c">
+      <Filter>Tests</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="config.h">
