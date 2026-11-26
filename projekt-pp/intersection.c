@@ -60,3 +60,39 @@ int road_choose_lane(const Road* road) {
 	}
 	return best_lane;
 }
+
+int intersection_init(Intersection* x, const int lane_counts[DIR_COUNT], int green_time) {
+	if (green_time < 1) {
+		return 0;
+	}
+
+	for (int i = 0; i < DIR_COUNT; i++) {
+		if (!road_init(&x->roads[i], (Direction)i, lane_counts[i])) {
+			return 0;
+		}
+	}
+
+	x->phase_timer = 0;
+	x->green_time = green_time;
+	x->current_phase = PHASE_NS;
+
+	return 1;
+}
+
+
+// zwraca 1, jesli wlot dir nalezy do aktualnej fazy (ma zielone)
+int intersection_is_green(const Intersection* x, Direction dir) {
+	if (x->current_phase == PHASE_NS) {
+		return dir == DIR_NORTH || dir == DIR_SOUTH;
+	}
+	return dir == DIR_EAST || dir == DIR_WEST;
+}
+
+void intersection_update_lights(Intersection* x) {
+	x->phase_timer++;
+	if (x->phase_timer >= x->green_time) {
+		x->current_phase = (Phase)((x->current_phase +1) % PHASE_COUNT);
+		x->phase_timer = 0;
+
+	}
+}
