@@ -50,4 +50,6 @@ int road_choose_lane(const Road* road);
 int intersection_init(Intersection* x, const int lane_counts[DIR_COUNT], int green_time);
 int intersection_is_green(const Intersection* x, Direction dir);
 void intersection_update_lights(Intersection* x);
+
+const char* direction_name(Direction dir);
 #endif

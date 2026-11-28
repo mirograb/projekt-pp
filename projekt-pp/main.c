@@ -7,9 +7,8 @@ static void check(const char* nazwa, int warunek) {
 }
 
 int main() {
-	/*test_sim_init();
-	test_sim_add_vehicle();*/
+	
+	test_stats_wiele_pasow();
 
-	test_sim_step();
-	return 1;
+	return 0;
 }

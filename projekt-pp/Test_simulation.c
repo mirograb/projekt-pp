@@ -2,6 +2,7 @@
 #include "simulation.h"
 #include "config.h"
 
+
 static void test_sim_init(void) {
 	Config cfg;
 	Simulation sim;
@@ -74,4 +75,30 @@ static void test_sim_step(void) {
 	check("krok 3: E puste", queue_size(&e->queue) == 0);
 	check("krok 3: served E == 1", e->served == 1);
 	check("krok 3: total_wait E == 2", e->total_wait == 2);
+
+	check("total_served == 3", stats_total_served(&sim.intersection) == 3);
+	check("total_served == 3", stats_total_served(&sim.intersection) == 3);
+	check("total_waiting == 0", stats_total_waiting(&sim.intersection) == 0);
+	check("total_rejected == 0", stats_total_rejected(&sim.intersection) == 0);
+}
+
+static void test_stats_wiele_pasow(void) {
+	Config cfg;
+	Simulation sim;
+	int i;
+
+	config_init_default(&cfg);
+	cfg.lane_counts[DIR_NORTH] = 3;
+	cfg.lane_counts[DIR_EAST] = 2;
+	sim_init(&sim, &cfg);
+
+	/* auta dodane przed sim_step, wiec nic jeszcze nie przejechalo */
+	for (i = 0; i < 3; i++) {
+		sim_add_vehicle(&sim, DIR_NORTH);
+	}
+	sim_add_vehicle(&sim, DIR_EAST);
+
+	check("total_waiting == 4", stats_total_waiting(&sim.intersection) == 4);
+	check("road_waiting N == 3", stats_road_waiting(&sim.intersection.roads[DIR_NORTH]) == 3);
+	check("peak N == 1", stats_peak_queue(&sim.intersection.roads[DIR_NORTH]) == 1);
 }

@@ -96,3 +96,13 @@ void intersection_update_lights(Intersection* x) {
 
 	}
 }
+
+const char* direction_name(Direction dir) {
+	static const char* DIR_NAMES[DIR_COUNT] = { "N", "E", "S", "W" };
+
+	if (dir < 0 || dir >= DIR_COUNT) {
+		return "?";
+	}
+
+	return DIR_NAMES[dir];
+}
