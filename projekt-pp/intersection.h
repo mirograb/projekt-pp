@@ -52,4 +52,5 @@ int intersection_is_green(const Intersection* x, Direction dir);
 void intersection_update_lights(Intersection* x);
 
 const char* direction_name(Direction dir);
+const char* phase_name(Phase phase);
 #endif

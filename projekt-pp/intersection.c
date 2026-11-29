@@ -106,3 +106,13 @@ const char* direction_name(Direction dir) {
 
 	return DIR_NAMES[dir];
 }
+
+const char* phase_name(Phase phase) {
+	static const char* PHASE_NAMES[PHASE_COUNT] = { "NS", "EW" };
+
+	if (phase < 0 || phase >= PHASE_COUNT) {
+		return "?";
+	}
+
+	return PHASE_NAMES[phase];
+}

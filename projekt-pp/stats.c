@@ -85,3 +85,19 @@ void stats_print_summary(const Simulation* sim) {
 			stats_peak_queue(road));
 	}
 }
+
+void stats_print_state(const Simulation* sim) {
+	int i;
+
+	printf("Krok: %d | faza: %s |",
+		sim->current_step,
+		phase_name(sim->intersection.current_phase));
+
+	for (i = 0; i < DIR_COUNT; i++) {
+		printf(" %s:%d",
+			direction_name((Direction)i),
+			stats_road_waiting(&sim->intersection.roads[i]));
+	}
+
+	printf("\n");
+}

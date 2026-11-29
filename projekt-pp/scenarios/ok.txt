@@ -1,5 +1,17 @@
 # wlot krok
 W 0
 W 0
+W 0
+W 0
+W 0
+W 0
 S 1
+S 2
+S 2
+S 2
+S 4
+W 4
 N 5
+E 6
+E 7
+E 8
