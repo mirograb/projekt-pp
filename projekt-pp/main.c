@@ -1,13 +1,39 @@
 ﻿#include <stdio.h>
-#include "intersection.h"
-#include "simulation.h"
 #include "config.h"
-#include "scenario.h"
-#include "stats.h"
+#include "simulation.h"
+#include "ui.h"
 
-#define ERR_LEN 128   /* rozmiar bufora komunikatu bledu, w znakach */
+#define UI_IDLE_DELAY_MS  50   /* przerwa w petli, zeby nie obciazac procesora, w ms */
+#define KEY_QUIT          'q'  /* klawisz konczacy program */
 
 int main(void) {
-	
+	Config cfg;
+	Simulation sim;
+	Ui* ui;
+	int key = 0;
+
+	config_init_default(&cfg);
+
+	if (!sim_init(&sim, &cfg)) {
+		printf("Bledna konfiguracja\n");
+		return 1;
+	}
+
+	ui = ui_create();
+	if (ui == NULL) {
+		printf("Nie udalo sie uruchomic interfejsu\n");
+		return 1;
+	}
+
+	ui_draw(ui, &sim, 0);
+
+	while (key != KEY_QUIT) {
+		key = ui_read_key(ui);
+		ui_draw(ui, &sim, 0);
+		ui_sleep(UI_IDLE_DELAY_MS);
+	}
+
+	ui_destroy(ui);
+
 	return 0;
 }
