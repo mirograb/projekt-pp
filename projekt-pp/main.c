@@ -3,6 +3,7 @@
 #include "simulation.h"
 #include "ui.h"
 #include "scenario.h"
+#include "stats.h"
 
 #define UI_IDLE_DELAY_MS  300   //opoznienie miedzy krokami w ms
 #define ERR_LEN 128
@@ -49,12 +50,20 @@ int main(void) {
 		if (!paused) {
 			scenario_apply(&sc, &sim);
 			sim_step(&sim);
+			ui_sleep(UI_IDLE_DELAY_MS);
+		}
+		else {
+			if (key == KEYBIND_STEP) {
+				scenario_apply(&sc, &sim);
+				sim_step(&sim);
+			}
 		}
 		ui_draw(ui, &sim, paused);
-		ui_sleep(UI_IDLE_DELAY_MS);
+		
 	}
 
 	ui_destroy(ui);
+	stats_print_summary(&sim);
 
 	return 0;
 }
