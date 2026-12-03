@@ -2,15 +2,19 @@
 #include "config.h"
 #include "simulation.h"
 #include "ui.h"
+#include "scenario.h"
 
-#define UI_IDLE_DELAY_MS  50   /* przerwa w petli, zeby nie obciazac procesora, w ms */
-#define KEY_QUIT          'q'  /* klawisz konczacy program */
+#define UI_IDLE_DELAY_MS  300   //opoznienie miedzy krokami w ms
+#define ERR_LEN 128
 
 int main(void) {
 	Config cfg;
 	Simulation sim;
 	Ui* ui;
+	Scenario sc;
 	int key = 0;
+	int paused = 0;
+	char err[ERR_LEN];
 
 	config_init_default(&cfg);
 
@@ -25,14 +29,28 @@ int main(void) {
 		return 1;
 	}
 
+	if (!scenario_load(&sc, "scenarios/ok.txt", err, sizeof(err))) {
+		printf("Blad scenariusza: %s\n", err);
+		ui_destroy(ui);
+		return 1;
+	}
+
 	ui_draw(ui, &sim, 0);
 
-	while (key != KEY_QUIT) {
+	while (key != KEYBIND_QUIT && !sim_is_finished(&sim)) {
 		key = ui_read_key(ui);
-		if (key == 'r') {
+		if (key == KEYBIND_WIN_RESIZE) {	
 			ui_window_resize(ui);
 		}
-		ui_draw(ui, &sim, 0);
+		if (key == KEYBIND_PAUSE) {
+			paused = !paused;
+		}
+
+		if (!paused) {
+			scenario_apply(&sc, &sim);
+			sim_step(&sim);
+		}
+		ui_draw(ui, &sim, paused);
 		ui_sleep(UI_IDLE_DELAY_MS);
 	}
 

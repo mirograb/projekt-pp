@@ -15,4 +15,5 @@ typedef struct {
 int sim_init(Simulation* sim, const Config* cfg);
 int sim_add_vehicle(Simulation* sim, Direction dir);
 void sim_step(Simulation* sim);
+int sim_is_finished(const Simulation* sim);
 #endif

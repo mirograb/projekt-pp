@@ -8,6 +8,13 @@
 #define DEFAULT_SIM_STEPS     50   // max krokow
 #define NO_STEP_LIMIT          0   // ustawienie dla nieksonczonej symki
 
+//Przyciski: bindy
+#define KEYBIND_QUIT          'q'
+#define KEYBIND_WIN_RESIZE    'r'
+#define KEYBIND_PAUSE         'p'
+#define KEYBIND_STEP          ' ' // spacja
+
+
 
 typedef struct {
     int lane_counts[DIR_COUNT];  

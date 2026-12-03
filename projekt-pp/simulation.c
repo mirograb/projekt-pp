@@ -11,7 +11,7 @@ int sim_init(Simulation* sim, const Config* cfg) {
 	}
 	sim->current_step = 0;
 	sim->next_vehicle_id = 0;
-	
+
 	return 1;
 }
 
@@ -41,7 +41,7 @@ void sim_step(Simulation* sim) {
 	int i, j;
 	Vehicle out;
 
-	for (i = 0; i <= DIR_COUNT-1; i++)
+	for (i = 0; i <= DIR_COUNT - 1; i++)
 	{
 		Road* road = &sim->intersection.roads[i];
 
@@ -49,11 +49,18 @@ void sim_step(Simulation* sim) {
 			continue;
 		}
 
-		for (j = 0; j < road->lane_count; j++) {	
+		for (j = 0; j < road->lane_count; j++) {
 			lane_release_vehicle(&road->lanes[j], sim->current_step, &out);
 		}
 	}
 
 	intersection_update_lights(&sim->intersection);
 	sim->current_step++;
+}
+
+int sim_is_finished(const Simulation* sim) {
+	if(sim->config.total_steps == NO_STEP_LIMIT || sim->current_step < sim->config.total_steps){
+		return 0;
+	}
+	return 1;
 }
