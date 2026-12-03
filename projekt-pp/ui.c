@@ -9,8 +9,11 @@
 #define UI_INPUT_ROWS    3   // konsolka
 #define UI_HELP_ROWS     7   // komendy
 
-#define PAIR_GREEN 1   // para kolorow - zielone
-#define PAIR_RED   2   // para kolorow - czerwone
+#define PAIR_GREEN 1   // para - zielone
+#define PAIR_RED   2   // para - czerwone
+
+#define UI_STATUS_ROW  1   /* wiersz statusu w lewym panelu */
+#define UI_STATUS_COL  2   /* kolumna statusu, odsuniecie od ramki */
 
 struct Ui {
 	WINDOW* sim_win;       // lewy panel: symulacja
@@ -19,12 +22,32 @@ struct Ui {
 	WINDOW* help_win;      // prawy: komendy
 };
 
+static void draw_frame(WINDOW* win, const char* title) { // rysowanie okna (ramki i nazwa)
+	werase(win);
+	box(win, 0, 0);
+	mvwprintw(win, 0, 2, "%s", title);
+}
+
+static void ui_window_redraw(WINDOW* win) { // resize-owanie okna (jak ktos zmieni rozmiar okna)
+	touchwin(win);
+	wrefresh(win);
+}
+
+static void draw_simulation(WINDOW* win, const Simulation* sim, int paused) {
+	mvwprintw(win, UI_STATUS_ROW, UI_STATUS_COL, "Krok: %d  Faza: %s", sim->current_step, phase_name(sim->intersection.current_phase));
+	if (paused) {
+		mvwprintw(win, UI_STATUS_ROW + 1, UI_STATUS_COL, "PAUZA");
+	}
+}
+
+
 Ui* ui_create(void) {
 	Ui* Panel;
 	Panel = malloc(sizeof(Ui));
 	if (Panel == NULL) {
 		return NULL;
 	}
+	
 	initscr();
 	cbreak();                 // klawisze bez czekania na Enter
 	noecho();                 // nie pokazuj wpisywanych znakow
@@ -43,7 +66,7 @@ Ui* ui_create(void) {
 		ui_destroy(Panel);
 		return NULL;
 	}
-
+	resize_term(UI_SIM_HEIGHT, UI_SIM_WIDTH + UI_RIGHT_WIDTH); // zmiana rozmiaru konsoli [opakowane]
 	return Panel;
 }
 
@@ -51,7 +74,6 @@ void ui_destroy(Ui* ui) {
 	if (ui == NULL) {
 		return;
 	}
-
 	if (ui->sim_win != NULL) {
 		delwin(ui->sim_win);
 	}
@@ -64,7 +86,6 @@ void ui_destroy(Ui* ui) {
 	if (ui->help_win != NULL) {
 		delwin(ui->help_win);
 	}
-
 	endwin();
 	free(ui);
 }
@@ -73,12 +94,22 @@ int ui_read_key(Ui* ui) {
 	(void)ui;
 	return getch();
 }
-static void draw_frame(WINDOW* win, const char* title) {
-	werase(win);
-	box(win, 0, 0);
-	mvwprintw(win, 0, 2, title);
-	wrefresh(win);
+
+
+void ui_window_resize(Ui* ui) {
+	resize_term(UI_SIM_HEIGHT, UI_SIM_WIDTH + UI_RIGHT_WIDTH);
+	clear();
+	refresh();
+	ui_window_redraw(ui->sim_win);
+	ui_window_redraw(ui->log_win);
+	ui_window_redraw(ui->input_win);
+	ui_window_redraw(ui->help_win);
 }
+
+void ui_sleep(int ms) {
+	napms(ms);
+}
+
 
 void ui_draw(Ui* ui, const Simulation* sim, int paused) {
 	(void)sim;
@@ -88,9 +119,11 @@ void ui_draw(Ui* ui, const Simulation* sim, int paused) {
 	draw_frame(ui->log_win, " DZIENNIK ");
 	draw_frame(ui->input_win, " KONSOLA ");
 	draw_frame(ui->help_win, " KOMENDY ");
-	
-}
 
-void ui_sleep(int ms) {
-	napms(ms);
+	draw_simulation(ui->sim_win, sim, paused);
+
+	wrefresh(ui->sim_win); // odswieza kazde okno po kolei
+	wrefresh(ui->log_win);
+	wrefresh(ui->input_win);
+	wrefresh(ui->help_win);
 }

@@ -3,12 +3,13 @@
 
 #include "simulation.h"
 
-typedef struct Ui Ui;   /* definicja w ui.c, main widzi tylko wskaznik */
+typedef struct Ui Ui;  // deklarajca interfejsu
 
-Ui* ui_create(void);   /* initscr, okna; NULL przy bledzie */
-void ui_destroy(Ui* ui);   /* delwin, endwin, free */
-void ui_draw(Ui* ui, const Simulation* sim, int paused);
+Ui* ui_create(void);   // inicjalizacja okna
+void ui_destroy(Ui* ui);   // delwin, endwin, free
+void ui_draw(Ui* ui, const Simulation* sim, int paused); // rysowanie sekcji
 int  ui_read_key(Ui* ui);
+void ui_window_resize(Ui* ui); // reset wielkosci okna
 void ui_sleep(int ms);
 
-#endif /* UI_H */
+#endif 

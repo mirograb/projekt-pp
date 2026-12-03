@@ -29,6 +29,9 @@ int main(void) {
 
 	while (key != KEY_QUIT) {
 		key = ui_read_key(ui);
+		if (key == 'r') {
+			ui_window_resize(ui);
+		}
 		ui_draw(ui, &sim, 0);
 		ui_sleep(UI_IDLE_DELAY_MS);
 	}
