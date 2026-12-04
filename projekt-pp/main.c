@@ -59,7 +59,7 @@ int main(void) {
 			}
 		}
 		ui_draw(ui, &sim, paused);
-		
+		ui_sleep(30);
 	}
 
 	ui_destroy(ui);

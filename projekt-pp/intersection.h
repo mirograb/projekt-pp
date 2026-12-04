@@ -3,7 +3,7 @@
 
 #include "queue.h"
 
-#define MAX_LANES 3  
+#define MAX_LANES 4  
 
 typedef enum {
     DIR_NORTH = 0,
