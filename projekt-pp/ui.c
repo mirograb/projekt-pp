@@ -26,11 +26,16 @@
 #define UI_CORNER_W 9			// szerokosc panelu informacji dla drogi
 #define UI_CORNER_H 4			// wysokosc panelu informacji dla drogi
 
+#define UI_INPUT_LEN 36		// max dlugosc buforu tekstu komendy
+
 struct Ui {
 	WINDOW* sim_win;			// lewy panel: symulacja
 	WINDOW* log_win;			// prawy: dziennik
 	WINDOW* input_win;			// prawy: konsolka
 	WINDOW* help_win;			// prawy: komendy
+	char input[UI_INPUT_LEN];   // wpisywany tekst
+	int input_len;              // ile znakow wpisano
+	int typing;
 };
 
 typedef struct {
@@ -208,6 +213,42 @@ static void ui_window_redraw(WINDOW* win) { // resize-owanie okna (jak ktos zmie
 	wrefresh(win);
 }
 
+void ui_handle_key(Ui* ui, int key) {
+	if (!ui->typing) {
+		if (key == KEYBIND_COMMAND) {
+			ui->typing = 1;
+			ui->input_len = 0;
+			ui->input[0] = '\0';
+		}
+		return;
+	}
+	if (key >= 32 && key <= 126 && ui->input_len < UI_INPUT_LEN - 1) {
+		ui->input[ui->input_len] = (char)key;
+		ui->input_len++;
+		ui->input[ui->input_len] = '\0';
+	}
+	else if (key == '\n' || key == KEY_ENTER || key == '\r') {
+		ui->typing = 0;
+		ui->input_len = 0;
+		ui->input[0] = '\0';
+	}
+	else if (key == KEY_BACKSPACE || key == 8 || key == 127) {
+		if (ui->input_len > 0) {
+			ui->input_len--;
+			ui->input[ui->input_len] = '\0';
+		}
+	}
+	else if (key == 27) {
+		ui->typing = 0;
+		ui->input_len = 0;
+		ui->input[0] = '\0';
+	}
+}
+
+int ui_is_typing(const Ui* ui) {
+	return ui->typing;
+}
+
 static void ui_draw_help(WINDOW* win) {
 	int col0 = 1;
 	int row0 = 1;
@@ -218,7 +259,6 @@ static void ui_draw_help(WINDOW* win) {
 	mvwprintw(win, row0 + 4, col0, " czas zielonego : green <t>");
 	mvwprintw(win, row0 + 5, col0, " liczba pasow: lanes N E S W");
 	mvwprintw(win, row0 + 6, col0, " statystyki: stats");
-	
 }
 
 static void draw_simulation(WINDOW* win, const Simulation* sim, int paused) {
@@ -250,6 +290,9 @@ Ui* ui_create(void) {
 	if (Panel == NULL) {
 		return NULL;
 	}
+	Panel->input_len = 0;
+	Panel->typing = 0;
+	Panel->input[0] = '\0';
 	
 	initscr();
 	cbreak();                 // klawisze bez czekania na Enter
@@ -315,13 +358,17 @@ void ui_sleep(int ms) {
 
 
 void ui_draw(Ui* ui, const Simulation* sim, int paused) {
-	(void)sim;
-	(void)paused;
 
 	draw_frame(ui->sim_win, " SYMULACJA ");
 	draw_frame(ui->log_win, " DZIENNIK ");
 	draw_frame(ui->input_win, " KONSOLA ");
 	draw_frame(ui->help_win, " KOMENDY ");
+	if (ui->typing) {
+		mvwprintw(ui->input_win, 1, 1, "> %s_", ui->input);
+	}
+	else {
+		mvwprintw(ui->input_win, 1, 1, "/ aby wpisac komende");
+	}
 
 	draw_simulation(ui->sim_win, sim, paused);
 	ui_draw_help(ui->help_win);

@@ -15,6 +15,7 @@ int main(void) {
 	Scenario sc;
 	int key = 0;
 	int paused = 0;
+	int running = 1;
 	char err[ERR_LEN];
 
 	config_init_default(&cfg);
@@ -38,24 +39,29 @@ int main(void) {
 
 	ui_draw(ui, &sim, 0);
 
-	while (key != KEYBIND_QUIT && !sim_is_finished(&sim)) {
+	while (running && !sim_is_finished(&sim)) {
 		key = ui_read_key(ui);
-		if (key == KEYBIND_WIN_RESIZE) {	
-			ui_window_resize(ui);
-		}
-		if (key == KEYBIND_PAUSE) {
-			paused = !paused;
-		}
-
-		if (!paused) {
-			scenario_apply(&sc, &sim);
-			sim_step(&sim);
-			ui_sleep(UI_IDLE_DELAY_MS);
+		if (ui_is_typing(ui)) {
+			ui_handle_key(ui, key);
 		}
 		else {
-			if (key == KEYBIND_STEP) {
+			if (key == KEYBIND_WIN_RESIZE) {
+				ui_window_resize(ui);
+			}
+			if (key == KEYBIND_PAUSE) {
+				paused = !paused;
+			}
+			if (key == KEYBIND_COMMAND) {
+				ui_handle_key(ui, key);
+			}
+			if (key == KEYBIND_QUIT) {
+				running = 0;
+			}
+
+			if (!paused || key == KEYBIND_STEP) {
 				scenario_apply(&sc, &sim);
 				sim_step(&sim);
+				ui_sleep(UI_IDLE_DELAY_MS);
 			}
 		}
 		ui_draw(ui, &sim, paused);

@@ -13,6 +13,7 @@
 #define KEYBIND_WIN_RESIZE    'r'
 #define KEYBIND_PAUSE         'p'
 #define KEYBIND_STEP          ' ' // spacja
+#define KEYBIND_COMMAND       '/'
 
 
 
