@@ -208,6 +208,19 @@ static void ui_window_redraw(WINDOW* win) { // resize-owanie okna (jak ktos zmie
 	wrefresh(win);
 }
 
+static void ui_draw_help(WINDOW* win) {
+	int col0 = 1;
+	int row0 = 1;
+	mvwprintw(win, row0, col0, " pauza: [%c]	   reset okna: [%c]", KEYBIND_PAUSE, KEYBIND_WIN_RESIZE);
+	mvwprintw(win, row0+1, col0, " krok: [spacja]	wyjdz: [%c]", KEYBIND_QUIT);
+	mvwprintw(win, row0 + 2, col0, " losowy ruch: random");
+	mvwprintw(win, row0 + 3, col0, " wczytaj scenariusz: sc <nazwa>");
+	mvwprintw(win, row0 + 4, col0, " czas zielonego : green <t>");
+	mvwprintw(win, row0 + 5, col0, " liczba pasow: lanes N E S W");
+	mvwprintw(win, row0 + 6, col0, " statystyki: stats");
+	
+}
+
 static void draw_simulation(WINDOW* win, const Simulation* sim, int paused) {
 	Layout layout;
 
@@ -311,6 +324,7 @@ void ui_draw(Ui* ui, const Simulation* sim, int paused) {
 	draw_frame(ui->help_win, " KOMENDY ");
 
 	draw_simulation(ui->sim_win, sim, paused);
+	ui_draw_help(ui->help_win);
 
 	wrefresh(ui->sim_win); // odswieza kazde okno po kolei
 	wrefresh(ui->log_win);
