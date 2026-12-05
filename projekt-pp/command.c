@@ -8,6 +8,9 @@
 #define SEPARATOR_S "-------------STATYSTYKI-------------"
 #define SEPARATOR_E "------------------------------------"
 
+#define MAX_GREEN_TIME 60   // max czas zielonego
+#define MIN_GREEN_TIME 1   // min czas zielonego
+
 static void cmd_stats(Ui* ui,const Simulation* sim) {
 	int i;
 	char line[LOG_LINE_LEN];
@@ -41,6 +44,41 @@ static void cmd_stats(Ui* ui,const Simulation* sim) {
 
 
 
+static int cmd_green(const char* line, Ui* ui, Simulation* sim, Scenario* sc, Config* cfg) {
+	int n;
+	Config tmp;
+	Simulation fresh;
+	char msg[LOG_LINE_LEN];
+	if (sscanf(line, "%*s %d", &n) != 1) {
+		ui_log(ui, "nie wykryto t");
+		return 0;
+	}
+	
+	if (n<MIN_GREEN_TIME || n>MAX_GREEN_TIME) {
+		ui_log(ui, "nieprawidlowa wartosc t");
+		return 0;
+	}
+
+	tmp = *cfg; 
+	tmp.green_time = n;
+	if (sim_init(&fresh, &tmp) == 0) {
+		ui_log(ui, "bledna konfiguracja");
+		return 0;
+	}
+
+	*cfg = tmp;
+	*sim = fresh;
+	sc->next = 0;
+
+	snprintf(msg, sizeof(msg), "zielone: %d, reset", n);
+	ui_log(ui, msg);
+
+	return 1;
+}
+
+
+
+
 int command_execute(const char* line, Ui* ui, Simulation* sim, Scenario* sc, Config* cfg) {
 	char command[16];
 	if (sscanf(line, "%15s", command) == 1) {
@@ -52,7 +90,7 @@ int command_execute(const char* line, Ui* ui, Simulation* sim, Scenario* sc, Con
 			return 1;
 		}
 		else if (strcmp(command, "green") == 0) {
-			return 1;
+			return cmd_green(line, ui, sim, sc, cfg);;
 		}
 		else if (strcmp(command, "lanes") == 0) {
 			return 1;
