@@ -145,8 +145,10 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="command.c" />
     <ClCompile Include="config.c" />
     <ClCompile Include="intersection.c" />
+    <ClCompile Include="log.c" />
     <ClCompile Include="main.c" />
     <ClCompile Include="queue.c" />
     <ClCompile Include="savestate.c" />
@@ -159,8 +161,10 @@
     <ClCompile Include="ui.c" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="command.h" />
     <ClInclude Include="config.h" />
     <ClInclude Include="intersection.h" />
+    <ClInclude Include="log.h" />
     <ClInclude Include="queue.h" />
     <ClInclude Include="savestate.h" />
     <ClInclude Include="scenario.h" />

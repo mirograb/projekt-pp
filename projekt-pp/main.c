@@ -4,9 +4,11 @@
 #include "ui.h"
 #include "scenario.h"
 #include "stats.h"
+#include "log.h"
 
-#define UI_IDLE_DELAY_MS  300   //opoznienie miedzy krokami w ms
-#define ERR_LEN 128
+#define UI_IDLE_DELAY_MS  300   // opoznienie miedzy krokami (ms)
+#define ERR_LEN 128             // rozmiar bufora na komunikat bledu (znaki)
+#define LOG_LEN 38				// ilosc znakokw max w log
 
 int main(void) {
 	Config cfg;
@@ -17,6 +19,8 @@ int main(void) {
 	int paused = 0;
 	int running = 1;
 	char err[ERR_LEN];
+	char cmd[LOG_LEN];
+
 
 	config_init_default(&cfg);
 
@@ -42,7 +46,9 @@ int main(void) {
 	while (running && !sim_is_finished(&sim)) {
 		key = ui_read_key(ui);
 		if (ui_is_typing(ui)) {
-			ui_handle_key(ui, key);
+			if (ui_handle_key(ui, key, cmd, sizeof(cmd))) {
+				ui_log(ui, cmd);
+			}
 		}
 		else {
 			if (key == KEYBIND_WIN_RESIZE) {
@@ -52,13 +58,14 @@ int main(void) {
 				paused = !paused;
 			}
 			if (key == KEYBIND_COMMAND) {
-				ui_handle_key(ui, key);
+				ui_handle_key(ui, key, cmd, sizeof(cmd));
 			}
 			if (key == KEYBIND_QUIT) {
 				running = 0;
 			}
 
-			if (!paused || key == KEYBIND_STEP) {
+			/* krok nie moze sie wykonac w iteracji, w ktorej weszlismy w tryb wpisywania */
+			if (!ui_is_typing(ui) && (!paused || key == KEYBIND_STEP)) {
 				scenario_apply(&sc, &sim);
 				sim_step(&sim);
 				ui_sleep(UI_IDLE_DELAY_MS);

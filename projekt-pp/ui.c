@@ -2,6 +2,7 @@
 #include <curses.h>
 #include "stats.h"
 #include "ui.h"
+#include "log.h"
 
 #define UI_TOP_RESERVED  3		// wiersze zarezerwowane na gorze dla statusu
 
@@ -11,7 +12,7 @@
 #define UI_LOG_ROWS     18      // dziennik
 #define UI_INPUT_ROWS    3      // konsolka
 #define UI_HELP_ROWS     9      // komendy
-							    
+
 #define PAIR_GREEN 1	        // para - zielone
 #define PAIR_RED   2	        // para - czerwone
 							    
@@ -36,6 +37,7 @@ struct Ui {
 	char input[UI_INPUT_LEN];   // wpisywany tekst
 	int input_len;              // ile znakow wpisano
 	int typing;
+	Log events;					// dziennik
 };
 
 typedef struct {
@@ -61,7 +63,7 @@ static void compute_layout(const Simulation* sim, Layout* out) {
 		out->arm = arm_h;
 	}
 	if (out->arm > UI_ARM_LEN) {
-		out->arm = UI_ARM_LEN;   // UI_ARM_LEN to teraz maksimum
+		out->arm = UI_ARM_LEN;  
 	}
 
 	total_width = 2 * out->arm + out->vw;
@@ -168,6 +170,17 @@ static void draw_cars(WINDOW* win, const Layout* l, const Simulation* sim) {
 	}
 }
 
+static void draw_log(WINDOW* win, const Log* events) {
+	for (int i = 0; i < log_size(events); i++)
+	{
+		mvwprintw(win, i + 1, 1, "%s", log_get(events, i));
+	}
+}
+void ui_log(Ui* ui, const char* text) {
+	log_add(&ui->events, text);
+}
+
+
 //rysowanie paneli informacyjnych (kierunek, ilosc w kolejce)
 static void draw_corner_panel(WINDOW* win, const Simulation* sim, Direction dir) {
 	static const char ARROWS[DIR_COUNT] = { '>', 'v', '<', '^' };
@@ -213,14 +226,14 @@ static void ui_window_redraw(WINDOW* win) { // resize-owanie okna (jak ktos zmie
 	wrefresh(win);
 }
 
-void ui_handle_key(Ui* ui, int key) {
+int ui_handle_key(Ui* ui, int key, char* out, int out_size) {
 	if (!ui->typing) {
 		if (key == KEYBIND_COMMAND) {
 			ui->typing = 1;
 			ui->input_len = 0;
 			ui->input[0] = '\0';
 		}
-		return;
+		return 0;
 	}
 	if (key >= 32 && key <= 126 && ui->input_len < UI_INPUT_LEN - 1) {
 		ui->input[ui->input_len] = (char)key;
@@ -228,21 +241,28 @@ void ui_handle_key(Ui* ui, int key) {
 		ui->input[ui->input_len] = '\0';
 	}
 	else if (key == '\n' || key == KEY_ENTER || key == '\r') {
-		ui->typing = 0;
-		ui->input_len = 0;
-		ui->input[0] = '\0';
+		if (ui->input_len > 0) {
+			snprintf(out, out_size, "%s", ui->input);
+			ui->typing = 0;
+			ui->input_len = 0;
+			ui->input[0] = '\0';
+			return 1;
+		}
+		return 0;
 	}
 	else if (key == KEY_BACKSPACE || key == 8 || key == 127) {
 		if (ui->input_len > 0) {
 			ui->input_len--;
 			ui->input[ui->input_len] = '\0';
 		}
+		return 0;
 	}
 	else if (key == 27) {
 		ui->typing = 0;
 		ui->input_len = 0;
 		ui->input[0] = '\0';
 	}
+	return 0;
 }
 
 int ui_is_typing(const Ui* ui) {
@@ -293,6 +313,8 @@ Ui* ui_create(void) {
 	Panel->input_len = 0;
 	Panel->typing = 0;
 	Panel->input[0] = '\0';
+
+	log_init(&Panel->events);
 	
 	initscr();
 	cbreak();                 // klawisze bez czekania na Enter
@@ -361,6 +383,8 @@ void ui_draw(Ui* ui, const Simulation* sim, int paused) {
 
 	draw_frame(ui->sim_win, " SYMULACJA ");
 	draw_frame(ui->log_win, " DZIENNIK ");
+	draw_log(ui->log_win, &ui->events);
+
 	draw_frame(ui->input_win, " KONSOLA ");
 	draw_frame(ui->help_win, " KOMENDY ");
 	if (ui->typing) {
