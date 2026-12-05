@@ -2,19 +2,16 @@
 #include "simulation.h"
 
 
-
-int  stats_total_served(const Intersection* x) {
+int stats_road_served(const Road* road) {
 	int total_served = 0;
-	int i, j;
+	int j;
 
-	for (i = 0; i < DIR_COUNT; i++) // drogi
+	for (j = 0; j < road->lane_count; j++)// pasy (kazdy kierunek moze miec rozna ilosc pasow)
 	{
-		for (j = 0; j < x->roads[i].lane_count; j++)// pasy (kazdy kierunek moze miec rozna ilosc pasow)
-		{
-			total_served += x->roads[i].lanes[j].served;
-		}
+		total_served += road->lanes[j].served;
 	}
 	return total_served;
+
 }
 
 int stats_road_waiting(const Road* r) {
@@ -28,6 +25,27 @@ int stats_road_waiting(const Road* r) {
 	return road_waiting;
 }
 
+int stats_road_total_wait(const Road* r) {
+	int wait_time = 0;
+	int i, j;
+
+	for (i = 0; i < r->lane_count; i++)
+	{
+		wait_time += r->lanes[i].total_wait;
+	}
+	return wait_time;
+}
+
+int  stats_total_served(const Intersection* x) {
+	int total_served = 0;
+	int i, j;
+
+	for (i = 0; i < DIR_COUNT; i++) // drogi
+	{
+		total_served += stats_road_served(&x->roads[i]);
+	}
+	return total_served;
+}
 
 int  stats_total_waiting(const Intersection* x){
 	int total_waiting = 0;
@@ -66,6 +84,24 @@ int  stats_peak_queue(const Road* road) {
 	}
 	
 	return peak;
+}
+
+double stats_total_avg_wait(const Intersection* x) {
+	int i;
+	int sum_time = 0;
+	int served = 0;
+
+	for ( i = 0;  i < DIR_COUNT;  i++)
+	{
+		sum_time += stats_road_total_wait(&x->roads[i]);
+		served += stats_road_served(&x->roads[i]);
+	}
+
+	if (served == 0) {
+		return 0.0;
+	}
+
+	return (double)sum_time / (double)served;
 }
 
 // wyswietlanie krokow, ilosci obsluzonych i odrzuconych aut(lacznie), oraz ile czeka i maksymalnie czekalo na kazdej z drog;

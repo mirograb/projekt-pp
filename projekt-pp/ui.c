@@ -4,6 +4,7 @@
 #include "ui.h"
 #include "log.h"
 
+
 #define UI_TOP_RESERVED  3		// wiersze zarezerwowane na gorze dla statusu
 
 #define UI_SIM_WIDTH    44      // szerokosc lewego panelu
@@ -173,7 +174,7 @@ static void draw_cars(WINDOW* win, const Layout* l, const Simulation* sim) {
 static void draw_log(WINDOW* win, const Log* events) {
 	for (int i = 0; i < log_size(events); i++)
 	{
-		mvwprintw(win, i + 1, 1, "%s", log_get(events, i));
+		mvwprintw(win, i + 1, 1, "> %s", log_get(events, i));
 	}
 }
 void ui_log(Ui* ui, const char* text) {

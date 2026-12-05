@@ -5,6 +5,7 @@
 #include "scenario.h"
 #include "stats.h"
 #include "log.h"
+#include "command.h"
 
 #define UI_IDLE_DELAY_MS  300   // opoznienie miedzy krokami (ms)
 #define ERR_LEN 128             // rozmiar bufora na komunikat bledu (znaki)
@@ -48,6 +49,7 @@ int main(void) {
 		if (ui_is_typing(ui)) {
 			if (ui_handle_key(ui, key, cmd, sizeof(cmd))) {
 				ui_log(ui, cmd);
+				command_execute(cmd, ui, &sim, &sc, &cfg);
 			}
 		}
 		else {
