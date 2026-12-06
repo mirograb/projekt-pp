@@ -13,9 +13,6 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
-    <Filter Include="Tests">
-      <UniqueIdentifier>{29154278-8dc5-4b24-a4b3-9b7d33b0f475}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.c">
@@ -44,15 +41,6 @@
     </ClCompile>
     <ClCompile Include="ui.c">
       <Filter>Pliki źródłowe</Filter>
-    </ClCompile>
-    <ClCompile Include="Test_intersection.c">
-      <Filter>Tests</Filter>
-    </ClCompile>
-    <ClCompile Include="Test_simulation.c">
-      <Filter>Tests</Filter>
-    </ClCompile>
-    <ClCompile Include="Test_scenario.cpp">
-      <Filter>Tests</Filter>
     </ClCompile>
     <ClCompile Include="command.c">
       <Filter>Pliki źródłowe</Filter>
