@@ -54,4 +54,5 @@ void intersection_update_lights(Intersection* x);
 
 const char* direction_name(Direction dir);
 const char* phase_name(Phase phase);
+int parse_direction(char c, Direction* out);
 #endif

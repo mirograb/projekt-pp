@@ -7,4 +7,5 @@
 
 
 int savestate_save(const Simulation* sim, const char* path, char* err, int err_size);
+int savestate_load(Simulation* sim, Config* cfg, const char* path, char* err, int err_size);
 #endif // !SAVESTATE_H

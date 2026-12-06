@@ -118,3 +118,18 @@ const char* phase_name(Phase phase) {
 
 	return PHASE_NAMES[phase];
 }
+
+
+int parse_direction(char c, Direction* out) {
+	static const char DIRECTION_LETTERS[DIR_COUNT] = { 'N', 'E', 'S', 'W' };
+	int i;
+
+	for (i = 0; i < DIR_COUNT; i++)
+	{
+		if (c == DIRECTION_LETTERS[i]) {
+			*out = (Direction)i;
+			return 1;
+		}
+	}
+	return 0;
+}

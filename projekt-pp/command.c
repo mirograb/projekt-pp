@@ -168,6 +168,26 @@ static int cmd_save(const char* line, Ui* ui,const Simulation* sim) {
 	return 1;
 }
 
+static int cmd_load(const char* line, Ui* ui, Simulation* sim, Scenario* sc, Config* cfg) {
+	char path[PATH_LEN];
+	char err[ERR_LEN];
+	char msg[LOG_LINE_LEN];
+
+	if (sscanf(line, "%*s " PATH_FORMAT, path) != 1) {
+		ui_log(ui, "uzycie: load <plik>");
+		return 0;
+	}
+	if (!savestate_load(sim,cfg, path, err, ERR_LEN)) {
+		ui_log(ui, err);
+		return 0;
+	}
+	sc->count = 0;
+
+	snprintf(msg, sizeof(msg), "wczytano: %s", path);
+	ui_log(ui, msg);
+	return 1;
+}
+
 
 
 
@@ -182,7 +202,7 @@ int command_execute(const char* line, Ui* ui, Simulation* sim, Scenario* sc, Con
 			return cmd_sc(line, ui, sim, sc, cfg);
 		}
 		else if (strcmp(command, "load") == 0) {
-			return 1;
+			return cmd_load(line, ui, sim, sc, cfg);
 		}
 		else if (strcmp(command, "save") == 0) {
 			return cmd_save(line, ui, sim);

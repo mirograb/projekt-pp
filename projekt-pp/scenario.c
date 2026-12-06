@@ -3,20 +3,6 @@
 #include "scenario.h"
 
 
-static int parse_direction(char c, Direction* out) {
-	static const char DIRECTION_LETTERS[DIR_COUNT] = { 'N', 'E', 'S', 'W' };
-	int i;
-
-	for (i = 0; i < DIR_COUNT; i++)
-	{
-		if (c == DIRECTION_LETTERS[i]) {
-			*out = (Direction)i;
-			return 1;
-		}
-	}
-	return 0;
-}
-
 int scenario_load(Scenario* sc, Config* cfg, const char* path, char* err, int err_size){
 	FILE* file = fopen(path, "r");
 	int line_no = 0;

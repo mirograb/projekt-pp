@@ -2,6 +2,7 @@
 #define SCENARIO_H
 
 #include "simulation.h"
+#include "intersection.h"
 
 #define MAX_EVENTS 1000  // maks aut w scenariuszu
 #define MAX_LINE_LEN 128 
@@ -19,6 +20,7 @@ typedef struct {
 
 int scenario_load(Scenario* sc, Config* cfg, const char* path, char* err, int err_size);
 void scenario_apply(Scenario* sc, Simulation* sim);
+
 
 
 #endif
