@@ -11,6 +11,10 @@
 #define MAX_GREEN_TIME 60   // max czas zielonego
 #define MIN_GREEN_TIME 1   // min czas zielonego
 
+#define PATH_LEN 128	//max dlugosc sciezki
+#define PATH_FORMAT "%127s"  // limit w sscanf = PATH_LEN - 1
+#define ERR_LEN 37
+
 static void cmd_stats(Ui* ui,const Simulation* sim) {
 	int i;
 	char line[LOG_LINE_LEN];
@@ -50,16 +54,18 @@ static int cmd_green(const char* line, Ui* ui, Simulation* sim, Scenario* sc, Co
 	Simulation fresh;
 	char msg[LOG_LINE_LEN];
 	if (sscanf(line, "%*s %d", &n) != 1) {
-		ui_log(ui, "nie wykryto t");
-		return 0;
-	}
-	
-	if (n<MIN_GREEN_TIME || n>MAX_GREEN_TIME) {
-		ui_log(ui, "nieprawidlowa wartosc t");
+		ui_log(ui, "nie wykryto <t>");
 		return 0;
 	}
 
-	tmp = *cfg; 
+
+	tmp = *cfg;
+
+	if (!config_set_green(&cfg, n)){
+		ui_log(ui, "bledne <t>");
+		return 0;
+	}
+
 	tmp.green_time = n;
 	if (sim_init(&fresh, &tmp) == 0) {
 		ui_log(ui, "bledna konfiguracja");
@@ -110,6 +116,36 @@ static int cmd_lanes(const char* line, Ui* ui, Simulation* sim, Scenario* sc, Co
 	return 1;
 }
 
+static int cmd_sc(const char* line, Ui* ui, Simulation* sim, Scenario* sc, Config* cfg) {
+	char path[PATH_LEN];
+	char err[ERR_LEN];
+	char msg[LOG_LINE_LEN];
+	Scenario tmp;
+	Simulation fresh;
+	Config tmpcfg = *cfg;
+
+	if (sscanf(line, "%*s " PATH_FORMAT, path) != 1) {
+		ui_log(ui, "uzycie: sc <plik>");
+		return 0;
+	}
+
+	if (!scenario_load(&tmp, &tmpcfg, path, err, sizeof(err))) {
+		ui_log(ui, err);
+		return 0;
+	}
+
+	if (!sim_init(&fresh, cfg)) {
+		ui_log(ui, "blad w inicjalizacji symulacji");
+		return 0;
+	}
+	*sim = fresh;
+	*sc = tmp;
+	snprintf(msg, sizeof(msg), "scenariusz: %s", path);
+	ui_log(ui, msg);
+	return 1;
+
+}
+
 
 
 
@@ -121,7 +157,7 @@ int command_execute(const char* line, Ui* ui, Simulation* sim, Scenario* sc, Con
 			return 1;
 		}
 		else if (strcmp(command, "sc") == 0) {
-			return 1;
+			return cmd_sc(line, ui, sim, sc, cfg);
 		}
 		else if (strcmp(command, "load") == 0) {
 			return 1;

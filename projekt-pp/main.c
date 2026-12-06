@@ -36,7 +36,7 @@ int main(void) {
 		return 1;
 	}
 
-	if (!scenario_load(&sc, "scenarios/ok.txt", err, sizeof(err))) {
+	if (!scenario_load(&sc,&cfg,  "scenarios/ok.txt", err, sizeof(err))) {
 		printf("Blad scenariusza: %s\n", err);
 		ui_destroy(ui);
 		return 1;

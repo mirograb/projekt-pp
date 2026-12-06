@@ -17,7 +17,7 @@ static int parse_direction(char c, Direction* out) {
 	return 0;
 }
 
-int scenario_load(Scenario* sc, const char* path, char* err, int err_size) {
+int scenario_load(Scenario* sc, Config* cfg, const char* path, char* err, int err_size){
 	FILE* file = fopen(path, "r");
 	int line_no = 0;
 	int previous_step = 0;

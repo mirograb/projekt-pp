@@ -17,7 +17,7 @@ typedef struct {
     int next;          
 } Scenario;
 
-int scenario_load(Scenario* sc, const char* path, char* err, int err_size);
+int scenario_load(Scenario* sc, Config* cfg, const char* path, char* err, int err_size);
 void scenario_apply(Scenario* sc, Simulation* sim);
 
 #endif

@@ -7,6 +7,9 @@
 #define DEFAULT_LANES          2   // ilość pasów
 #define DEFAULT_SIM_STEPS     50   // max krokow
 #define NO_STEP_LIMIT          0   // ustawienie dla nieksonczonej symki
+#define MIN_GREEN_TIME         1   // minimalny czas zielonego
+#define MAX_GREEN_TIME        60   // maksymalny czas zielonego
+
 
 //Przyciski: bindy
 #define KEYBIND_QUIT          'q'
@@ -25,4 +28,5 @@ typedef struct {
 
 void config_init_default(Config* cfg);
 int config_set_lanes(Config* cfg, const int lanes[DIR_COUNT]);
+int config_set_green(Config*, int n);
 #endif 

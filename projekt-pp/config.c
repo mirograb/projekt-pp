@@ -26,3 +26,13 @@ int config_set_lanes(Config* cfg, const int lanes[DIR_COUNT]) {
 
 	return 1;
 }
+int config_set_green(Config* cfg, int n) {
+
+	if (n<MIN_GREEN_TIME || n>MAX_GREEN_TIME) {
+		return 0;
+	}
+	cfg->green_time = n;
+
+	return 1;
+
+}
