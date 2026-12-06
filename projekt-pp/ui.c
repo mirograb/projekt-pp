@@ -10,9 +10,9 @@
 #define UI_SIM_WIDTH    44      // szerokosc lewego panelu
 #define UI_SIM_HEIGHT   30      // wysokosc lewego panelu
 #define UI_RIGHT_WIDTH  40      // szerokosc prawych paneli
-#define UI_LOG_ROWS     18      // dziennik
+#define UI_LOG_ROWS     17      // dziennik
 #define UI_INPUT_ROWS    3      // konsolka
-#define UI_HELP_ROWS     9      // komendy
+#define UI_HELP_ROWS    10      // komendy
 
 #define PAIR_GREEN 1	        // para - zielone
 #define PAIR_RED   2	        // para - czerwone
@@ -177,9 +177,15 @@ static void draw_cars(WINDOW* win, const Layout* l, const Simulation* sim) {
 }
 
 static void draw_log(WINDOW* win, const Log* events) {
-	for (int i = 0; i < log_size(events); i++)
+	int size = log_size(events);
+	int visible = getmaxy(win) - 2;   
+	int start = size - visible;      
+	if (start < 0) {
+		start = 0;                    
+	}
+	for (int i = start; i < size; i++)
 	{
-		mvwprintw(win, i + 1, 1, "> %s", log_get(events, i));
+		mvwprintw(win, i - start + 1, 1, "> %s", log_get(events, i));
 	}
 }
 void ui_log(Ui* ui, const char* text) {
@@ -282,9 +288,10 @@ static void ui_draw_help(WINDOW* win) {
 	mvwprintw(win, row0+1, col0, " krok: [spacja]	wyjdz: [%c]", KEYBIND_QUIT);
 	mvwprintw(win, row0 + 2, col0, " zapis/odczyt: save|load <plik>");
 	mvwprintw(win, row0 + 3, col0, " wczytaj scenariusz: sc <nazwa>");
-	mvwprintw(win, row0 + 4, col0, " czas zielonego : green <t>");
+	mvwprintw(win, row0 + 4, col0, " zielone : green <t>; staty: stats");
 	mvwprintw(win, row0 + 5, col0, " liczba pasow: lanes N E S W");
-	mvwprintw(win, row0 + 6, col0, " statystyki: stats;losowy ruch: random");
+	mvwprintw(win, row0 + 6, col0, " losowy ruch: rd N%% E%% S%% W%% seed");
+	mvwprintw(win, row0 + 7, col0, " maks krokow: steps n");
 }
 
 static void draw_simulation(WINDOW* win, const Simulation* sim, int paused) {

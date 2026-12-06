@@ -1,13 +1,14 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <string.h>
+#include <time.h>
 #include "command.h"
 #include "log.h"
 #include "stats.h"
 #include "savestate.h"
 
-#define SEPARATOR_S "-------------STATYSTYKI-------------"
-#define SEPARATOR_E "------------------------------------"
+#define SEPARATOR_S "-------------STATYSTYKI-------------" // początek separatora
+#define SEPARATOR_E "------------------------------------" // koniec separatora
 
 #define MAX_GREEN_TIME 60   // max czas zielonego
 #define MIN_GREEN_TIME 1   // min czas zielonego
@@ -188,15 +189,73 @@ static int cmd_load(const char* line, Ui* ui, Simulation* sim, Scenario* sc, Con
 	return 1;
 }
 
+static int cmd_rd(const char* line, Ui* ui, Scenario* sc, Traffic* trf) {
+	int prob[DIR_COUNT] = { 0 };
+	char msg[LOG_LINE_LEN];
+	unsigned int seed;
+	int scan = sscanf(line, "%*s %d %d %d %d %u", &prob[DIR_NORTH], &prob[DIR_EAST], &prob[DIR_SOUTH], &prob[DIR_WEST], &seed);
+
+	if (scan == DIR_COUNT) {
+		seed = (unsigned int)time(NULL);
+	}
+	else if (scan != DIR_COUNT && scan != DIR_COUNT + 1) {
+		ui_log(ui, "uzycie: rd N% E% S% W% seed");
+		return 0;
+	}
+
+	if (!traffic_set(trf, prob, seed)) {
+		snprintf(msg, sizeof(msg), "zakres %d-%d", MIN_PROB, MAX_PROB);
+		ui_log(ui, msg);
+		return 0;
+	}
+	sc->count = 0;
+
+	snprintf(msg, sizeof(msg), "wlaczono traffic, seed: %u", seed);
+	ui_log(ui, msg);
+	return 1;
+}
+
+static int cmd_steps(const char* line, Ui* ui, Simulation* sim, Config* cfg) {
+	int steps;
+	Config tmpcfg = *cfg;
+	char msg[LOG_LINE_LEN];
+
+	if (sscanf(line, "%*s %d", &steps) != 1) {
+		ui_log(ui, "uzycie: steps n");
+		return 0;
+	}
+	if (steps != NO_STEP_LIMIT) {
+		if (steps < sim->current_step) {
+			ui_log(ui, "maksymalny krok mniejszy niz obecny");
+			return 0;
+		}
+	}
+	if (!config_set_steps(&tmpcfg, steps)) {
+		ui_log(ui, "blad przy ustawianiu kroku");
+		return 0;
+	}
+
+	*cfg = tmpcfg;
+	sim->config = tmpcfg;
+	if (steps == NO_STEP_LIMIT) {
+		ui_log(ui, "kroki bez limitu");
+	}
+	else {
+		snprintf(msg, sizeof(msg), "maks krokow: %d", steps);
+		ui_log(ui, msg);
+	}
+	return 1;
+}
 
 
 
-int command_execute(const char* line, Ui* ui, Simulation* sim, Scenario* sc, Config* cfg) {
+
+int command_execute(const char* line, Ui* ui, Simulation* sim, Scenario* sc, Config* cfg, Traffic* trf) {
 	char command[16];
 	if (sscanf(line, "%15s", command) == 1) {
 
-		if (strcmp(command, "random") == 0) {
-			return 1;
+		if (strcmp(command, "rd") == 0) {
+			return cmd_rd(line, ui, sc, trf);
 		}
 		else if (strcmp(command, "sc") == 0) {
 			return cmd_sc(line, ui, sim, sc, cfg);
@@ -216,6 +275,9 @@ int command_execute(const char* line, Ui* ui, Simulation* sim, Scenario* sc, Con
 		else if (strcmp(command, "stats") == 0) {
 			cmd_stats(ui, sim);
 			return 1;
+		}
+		else if (strcmp(command, "steps") == 0) {
+			return cmd_steps(line, ui, sim, cfg);
 		}
 		else {
 			return 0;

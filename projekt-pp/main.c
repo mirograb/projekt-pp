@@ -6,6 +6,7 @@
 #include "stats.h"
 #include "log.h"
 #include "command.h"
+#include "traffic.h"
 
 #define UI_IDLE_DELAY_MS  300   // opoznienie miedzy krokami (ms)
 #define ERR_LEN 128             // rozmiar bufora na komunikat bledu (znaki)
@@ -16,6 +17,7 @@ int main(void) {
 	Simulation sim;
 	Ui* ui;
 	Scenario sc;
+	Traffic trf;
 	int key = 0;
 	int paused = 0;
 	int running = 1;
@@ -24,6 +26,7 @@ int main(void) {
 
 
 	config_init_default(&cfg);
+	traffic_init(&trf);
 
 	if (!sim_init(&sim, &cfg)) {
 		printf("Bledna konfiguracja\n");
@@ -49,7 +52,7 @@ int main(void) {
 		if (ui_is_typing(ui)) {
 			if (ui_handle_key(ui, key, cmd, sizeof(cmd))) {
 				ui_log(ui, cmd);
-				command_execute(cmd, ui, &sim, &sc, &cfg);
+				command_execute(cmd, ui, &sim, &sc, &cfg, &trf);
 			}
 		}
 		else {
@@ -69,6 +72,7 @@ int main(void) {
 			/* krok nie moze sie wykonac w iteracji, w ktorej weszlismy w tryb wpisywania */
 			if (!ui_is_typing(ui) && (!paused || key == KEYBIND_STEP)) {
 				scenario_apply(&sc, &sim);
+				traffic_apply(&trf, &sim);
 				sim_step(&sim);
 				ui_sleep(UI_IDLE_DELAY_MS);
 			}

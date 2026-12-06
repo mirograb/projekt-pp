@@ -158,6 +158,7 @@
     <ClCompile Include="Test_intersection.c" />
     <ClCompile Include="Test_scenario.cpp" />
     <ClCompile Include="Test_simulation.c" />
+    <ClCompile Include="traffic.c" />
     <ClCompile Include="ui.c" />
   </ItemGroup>
   <ItemGroup>
@@ -170,6 +171,7 @@
     <ClInclude Include="scenario.h" />
     <ClInclude Include="simulation.h" />
     <ClInclude Include="stats.h" />
+    <ClInclude Include="traffic.h" />
     <ClInclude Include="ui.h" />
     <ClInclude Include="vehicle.h" />
   </ItemGroup>

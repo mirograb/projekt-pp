@@ -28,5 +28,6 @@ typedef struct {
 
 void config_init_default(Config* cfg);
 int config_set_lanes(Config* cfg, const int lanes[DIR_COUNT]);
-int config_set_green(Config*, int n);
+int config_set_green(Config* cfg, int n);
+int config_set_steps(Config* cfg, int n);
 #endif 
