@@ -3,7 +3,7 @@
 
 #include "vehicle.h"
 
-#define MAX_QUEUE_LEN 30  
+#define MAX_QUEUE_LEN 30  // maksymalna dlugosc kolejki
 
 typedef struct {
     Vehicle items[MAX_QUEUE_LEN];

@@ -5,7 +5,7 @@
 #include "intersection.h"
 
 #define MAX_EVENTS 1000  // maks aut w scenariuszu
-#define MAX_LINE_LEN 128 
+#define MAX_LINE_LEN 128 // maksymalna dlugosc linijki w pliku
 
 typedef struct {
     int step;          
