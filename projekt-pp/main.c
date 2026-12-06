@@ -8,7 +8,7 @@
 #include "command.h"
 #include "traffic.h"
 
-#define DEFAULT_SCENARIO "scenariaaos/ok.txt"	// sciezka do pliku deafultowego scenariusza
+#define DEFAULT_SCENARIO "scenarios/ok.txt"	// sciezka do pliku deafultowego scenariusza
 #define UI_IDLE_DELAY_MS  300				// opoznienie miedzy krokami (ms)
 #define UI_REFRESH_MS      30				// predkosc odswiezania menu
 
