@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "queue.h"
 
 
@@ -43,8 +44,15 @@ int queue_size(const Queue* q) {
 }
 
 int queue_is_full(const Queue* q) {
-	if (q->items == MAX_QUEUE_LEN) {
+	if (queue_size(q) == MAX_QUEUE_LEN) {
 		return 1;
 	}
 	return 0;
+}
+
+const Vehicle* queue_get(const Queue* q, int i) {
+	if (i<0 || i>q->count-1) {
+		return NULL;
+	}
+	return &q->items[(q->head + i) % MAX_QUEUE_LEN];
 }

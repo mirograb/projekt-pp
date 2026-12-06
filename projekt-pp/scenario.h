@@ -20,4 +20,5 @@ typedef struct {
 int scenario_load(Scenario* sc, Config* cfg, const char* path, char* err, int err_size);
 void scenario_apply(Scenario* sc, Simulation* sim);
 
+
 #endif

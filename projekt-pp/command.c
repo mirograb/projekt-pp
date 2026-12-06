@@ -4,6 +4,7 @@
 #include "command.h"
 #include "log.h"
 #include "stats.h"
+#include "savestate.h"
 
 #define SEPARATOR_S "-------------STATYSTYKI-------------"
 #define SEPARATOR_E "------------------------------------"
@@ -145,6 +146,27 @@ static int cmd_sc(const char* line, Ui* ui, Simulation* sim, Scenario* sc, Confi
 	return 1;
 
 }
+//int savestate_save(const Simulation* sim, const char* path, char* err, int err_size) 
+
+static int cmd_save(const char* line, Ui* ui,const Simulation* sim) {
+	char path[PATH_LEN];
+	char err[ERR_LEN];
+	char msg[LOG_LINE_LEN];
+
+	if (sscanf(line, "%*s " PATH_FORMAT, path) != 1) {
+		ui_log(ui, "uzycie: save <plik>");
+		return 0;
+	}
+
+	if (!savestate_save(sim, path, err, ERR_LEN)) {
+		ui_log(ui, err);
+		return 0;
+	}
+
+	snprintf(msg, sizeof(msg), "zapisano jako: %s", path);
+	ui_log(ui, msg);
+	return 1;
+}
 
 
 
@@ -163,7 +185,7 @@ int command_execute(const char* line, Ui* ui, Simulation* sim, Scenario* sc, Con
 			return 1;
 		}
 		else if (strcmp(command, "save") == 0) {
-			return 1;
+			return cmd_save(line, ui, sim);
 		}
 		else if (strcmp(command, "green") == 0) {
 			return cmd_green(line, ui, sim, sc, cfg);

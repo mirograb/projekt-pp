@@ -17,5 +17,6 @@ int  queue_pop(Queue* q, Vehicle* out);   // 1 = ok, 0 = pusta
 int  queue_peek(const Queue* q, Vehicle* out);
 int  queue_size(const Queue* q);
 int  queue_is_full(const Queue* q);
+const Vehicle* queue_get(const Queue* q, int i); //auto z kolejki
 
 #endif

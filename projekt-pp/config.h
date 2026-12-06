@@ -1,7 +1,7 @@
 #ifndef CONFIG_H
 #define CONFIG_H
 
-#include "intersection.h";
+#include "intersection.h"
 
 #define DEFAULT_GREEN_TIME     5   // jak dlugo zielone
 #define DEFAULT_LANES          2   // ilość pasów
