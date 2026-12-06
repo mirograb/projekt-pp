@@ -36,7 +36,7 @@ int lane_release_vehicle(Lane* lane, int step, Vehicle* out) {
 }
 
 int road_init(Road* road, Direction dir, int lane_count) {
-	if (lane_count < 1 || lane_count > MAX_LANES) {
+	if (lane_count < MIN_LANES || lane_count > MAX_LANES) {
 		return 0;
 	}
 
@@ -62,7 +62,7 @@ int road_choose_lane(const Road* road) {
 }
 
 int intersection_init(Intersection* x, const int lane_counts[DIR_COUNT], int green_time) {
-	if (green_time < 1) {
+	if (green_time < 1) {	// MIN_GREEN_TIME
 		return 0;
 	}
 

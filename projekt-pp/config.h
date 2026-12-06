@@ -9,14 +9,16 @@
 #define NO_STEP_LIMIT          0   // ustawienie dla nieksonczonej symki
 #define MIN_GREEN_TIME         1   // minimalny czas zielonego
 #define MAX_GREEN_TIME        60   // maksymalny czas zielonego
-
+#define PATH_LEN             128   // max dlugosc sciezki
+#define PATH_FORMAT      "%127s"   // limit w sscanf = PATH_LEN - 1
+#define ERR_LEN               37   // dlugosc bledu (w charach)
 
 //Przyciski: bindy
-#define KEYBIND_QUIT          'q'
-#define KEYBIND_WIN_RESIZE    'r'
-#define KEYBIND_PAUSE         'p'
-#define KEYBIND_STEP          ' ' // spacja
-#define KEYBIND_COMMAND       '/'
+#define KEYBIND_QUIT          'q'  // wyjscie
+#define KEYBIND_WIN_RESIZE    'r'  // resize
+#define KEYBIND_PAUSE         'p'  // pauza
+#define KEYBIND_STEP          ' '  // krok symulacji - spacja
+#define KEYBIND_COMMAND       '/'  // komenda
 
 
 

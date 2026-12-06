@@ -1,11 +1,14 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <string.h>
 #include "savestate.h"
-#define PATH_LEN 128	        //max dlugosc sciezki
+#include "scenario.h"
+
+
+#define PATH_LEN 128	        // max dlugosc sciezki
 #define PATH_FORMAT "%127s"     // limit w sscanf = PATH_LEN - 1
-#define MAX_LABEL_LEN 16
-#define ERR_LEN 37
-#define SYMSTATE_VERSION 1
+#define MAX_LABEL_LEN 16        // max dlugosc naglowka akcji
+#define ERR_LEN 37              // dlugosc bledu
+#define SYMSTATE_VERSION 1      // wersja do sprawdzania pliku
 
 
 
@@ -35,7 +38,7 @@ int savestate_save(const Simulation* sim, const char* path, char* err, int err_s
         phase = 1;
     }
 
-    fprintf(stateFile, "SYMSTATE 1\n");
+    fprintf(stateFile, "SYMSTATE %d\n", SYMSTATE_VERSION);
     fprintf(stateFile, "NUM_LANES %d %d %d %d\n", x->roads[DIR_NORTH].lane_count, x->roads[DIR_EAST].lane_count,
         x->roads[DIR_SOUTH].lane_count,  x->roads[DIR_WEST].lane_count);
     fprintf(stateFile, "GREEN %d\n", x->green_time);

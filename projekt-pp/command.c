@@ -10,12 +10,7 @@
 #define SEPARATOR_S "-------------STATYSTYKI-------------" // początek separatora
 #define SEPARATOR_E "------------------------------------" // koniec separatora
 
-#define MAX_GREEN_TIME 60   // max czas zielonego
-#define MIN_GREEN_TIME 1   // min czas zielonego
 
-#define PATH_LEN 128	//max dlugosc sciezki
-#define PATH_FORMAT "%127s"  // limit w sscanf = PATH_LEN - 1
-#define ERR_LEN 37
 
 static void cmd_stats(Ui* ui,const Simulation* sim) {
 	int i;

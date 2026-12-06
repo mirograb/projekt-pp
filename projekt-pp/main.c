@@ -8,9 +8,10 @@
 #include "command.h"
 #include "traffic.h"
 
-#define UI_IDLE_DELAY_MS  300   // opoznienie miedzy krokami (ms)
-#define ERR_LEN 128             // rozmiar bufora na komunikat bledu (znaki)
-#define LOG_LEN 38				// ilosc znakokw max w log
+#define DEFAULT_SCENARIO "scenariaaos/ok.txt"	// sciezka do pliku deafultowego scenariusza
+#define UI_IDLE_DELAY_MS  300				// opoznienie miedzy krokami (ms)
+#define UI_REFRESH_MS      30				// predkosc odswiezania menu
+
 
 int main(void) {
 	Config cfg;
@@ -22,7 +23,7 @@ int main(void) {
 	int paused = 0;
 	int running = 1;
 	char err[ERR_LEN];
-	char cmd[LOG_LEN];
+	char cmd[LOG_LINE_LEN];
 
 
 	config_init_default(&cfg);
@@ -39,10 +40,10 @@ int main(void) {
 		return 1;
 	}
 
-	if (!scenario_load(&sc,&cfg,  "scenarios/ok.txt", err, sizeof(err))) {
+	if (!scenario_load(&sc,&cfg, DEFAULT_SCENARIO, err, sizeof(err))) {
 		printf("Blad scenariusza: %s\n", err);
-		ui_destroy(ui);
-		return 1;
+		ui_log(ui, "nie udalo sie wczytac scenariusza");
+		paused = 1;
 	}
 
 	ui_draw(ui, &sim, 0);
@@ -78,7 +79,7 @@ int main(void) {
 			}
 		}
 		ui_draw(ui, &sim, paused);
-		ui_sleep(30);
+		ui_sleep(UI_REFRESH_MS);
 	}
 
 	ui_destroy(ui);

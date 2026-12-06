@@ -5,6 +5,8 @@
 
 typedef struct Ui Ui;											// deklarajca interfejsu
 
+
+
 Ui* ui_create(void);											// inicjalizacja okna
 void ui_destroy(Ui* ui);										// delwin, endwin, free
 void ui_draw(Ui* ui, const Simulation* sim, int paused);		// rysowanie sekcji

@@ -5,30 +5,30 @@
 #include "log.h"
 
 
-#define UI_TOP_RESERVED  3		// wiersze zarezerwowane na gorze dla statusu
+#define UI_TOP_RESERVED  3			// wiersze zarezerwowane na gorze dla statusu
 
-#define UI_SIM_WIDTH    44      // szerokosc lewego panelu
-#define UI_SIM_HEIGHT   30      // wysokosc lewego panelu
-#define UI_RIGHT_WIDTH  40      // szerokosc prawych paneli
-#define UI_LOG_ROWS     17      // dziennik
-#define UI_INPUT_ROWS    3      // konsolka
-#define UI_HELP_ROWS    10      // komendy
+#define UI_SIM_WIDTH    44			// szerokosc lewego panelu
+#define UI_SIM_HEIGHT   30			// wysokosc lewego panelu
+#define UI_RIGHT_WIDTH  40			// szerokosc prawych paneli
+#define UI_LOG_ROWS     17			// dziennik
+#define UI_INPUT_ROWS    3			// konsolka
+#define UI_HELP_ROWS    10			// komendy
 
-#define PAIR_GREEN 1	        // para - zielone
-#define PAIR_RED   2	        // para - czerwone
+#define PAIR_GREEN 1				// para - zielone
+#define PAIR_RED   2				// para - czerwone
 							    
-#define UI_STATUS_ROW  1	    // zmienne odpowiedzialne za-
-#define UI_STATUS_COL  2	    // -ulozenie info o kroku i fazie
-#define UI_ARM_LEN     8	    // dlugosc ramienia drogi w komorkach
+#define UI_STATUS_ROW  1			// zmienne odpowiedzialne za-
+#define UI_STATUS_COL  2			// -ulozenie info o kroku i fazie
+#define UI_ARM_LEN     8			// dlugosc ramienia drogi w komorkach
 							    
-#define UI_LINE_VER   ACS_VLINE	// symbol dla lini pionowej, ew. '|'
-#define UI_LINE_HOR   ACS_HLINE	// symbol dla lini poziomej, ew. '-'
-#define UI_CAR_CHAR	  ACS_DIAMOND  // symbol auta(diament), w razie problemow zmienic na #
+#define UI_LINE_VER   ACS_VLINE		// symbol dla lini pionowej, ew. '|'
+#define UI_LINE_HOR   ACS_HLINE		// symbol dla lini poziomej, ew. '-'
+#define UI_CAR_CHAR	  ACS_DIAMOND   // symbol auta(diament), w razie problemow zmienic na #
 
-#define UI_CORNER_W 9			// szerokosc panelu informacji dla drogi
-#define UI_CORNER_H 4			// wysokosc panelu informacji dla drogi
+#define UI_CORNER_W 9				// szerokosc panelu informacji dla drogi
+#define UI_CORNER_H 4				// wysokosc panelu informacji dla drogi
 
-#define UI_INPUT_LEN 36		// max dlugosc buforu tekstu komendy
+#define UI_INPUT_LEN 36				// max dlugosc buforu tekstu komendy
 
 struct Ui {
 	WINDOW* sim_win;			// lewy panel: symulacja

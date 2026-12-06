@@ -2,7 +2,7 @@
 #define SAVESTATE_H
 #include <stdio.h>
 #include "simulation.h"
-#include "scenario.h"
+
 
 
 
