@@ -3,7 +3,8 @@
 
 #include "queue.h"
 
-#define MAX_LANES 4  
+#define MAX_LANES 4   // maksymalna ilosc pasow
+#define MIN_LANES 1   // minimalna ilosc pasow
 
 typedef enum {
     DIR_NORTH = 0,

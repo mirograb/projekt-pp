@@ -46,6 +46,8 @@ typedef struct {
 	int cy;						// wiersz lewego gornego rogu srodka
 	int vw;						// szerokosc jezdni pionowej
 	int hh;						// wysokosc jezdni poziomej
+	int mid_row;				// srodkowy rzad
+	int mid_col;				// srodkowa kolumna
 	int arm;
 } Layout;
 
@@ -71,24 +73,27 @@ static void compute_layout(const Simulation* sim, Layout* out) {
 	total_height = 2 * out->arm + out->hh;
 	out->cx = 1 + (UI_SIM_WIDTH - 2 - total_width) / 2 + out->arm;
 	out->cy = 1 + UI_TOP_RESERVED + (UI_SIM_HEIGHT - 2 - UI_TOP_RESERVED - total_height) / 2 + out->arm;
+
+	out->mid_row = out->cy + (2 * sim->intersection.roads[DIR_EAST].lane_count);
+	out->mid_col = out->cx + (2 * sim->intersection.roads[DIR_NORTH].lane_count);
 }
 
 static void cell_pos(const Layout* l, Direction dir, int lane, int k, int* row, int* col) {
 	switch (dir) {
 		case DIR_NORTH:
 			*row = l->cy - 1 - k;
-			*col = l->cx + (l->vw / 2) - 1 - (2 * lane);
+			*col = l->mid_col - 1 - 2 * lane;
 			break;
 		case DIR_SOUTH:
 			*row = l->cy + l->hh + k;
-			*col = l->cx + (l->vw / 2) + 1 + (2 * lane);
+			*col = l->mid_col + 1 + 2 * lane;
 			break;
 		case DIR_WEST:
-			*row = l->cy + (l->hh / 2) - 1 - (2 * lane);
+			*row = l->mid_row + 1 + 2 * lane;
 			*col = l->cx - 1 - k;
 			break;
 		case DIR_EAST:
-			*row = l->cy + (l->hh / 2) + 1 + (2 * lane);
+			*row = l->mid_row - 1 - 2 * lane;
 			*col = l->cx + l->vw + k;
 			break;
 		default:
@@ -275,11 +280,11 @@ static void ui_draw_help(WINDOW* win) {
 	int row0 = 1;
 	mvwprintw(win, row0, col0, " pauza: [%c]	   reset okna: [%c]", KEYBIND_PAUSE, KEYBIND_WIN_RESIZE);
 	mvwprintw(win, row0+1, col0, " krok: [spacja]	wyjdz: [%c]", KEYBIND_QUIT);
-	mvwprintw(win, row0 + 2, col0, " losowy ruch: random");
+	mvwprintw(win, row0 + 2, col0, " zapis/odczyt: save|load <plik>");
 	mvwprintw(win, row0 + 3, col0, " wczytaj scenariusz: sc <nazwa>");
 	mvwprintw(win, row0 + 4, col0, " czas zielonego : green <t>");
 	mvwprintw(win, row0 + 5, col0, " liczba pasow: lanes N E S W");
-	mvwprintw(win, row0 + 6, col0, " statystyki: stats");
+	mvwprintw(win, row0 + 6, col0, " statystyki: stats;losowy ruch: random");
 }
 
 static void draw_simulation(WINDOW* win, const Simulation* sim, int paused) {

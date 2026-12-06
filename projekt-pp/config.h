@@ -24,4 +24,5 @@ typedef struct {
 } Config;
 
 void config_init_default(Config* cfg);
+int config_set_lanes(Config* cfg, const int lanes[DIR_COUNT]);
 #endif 

@@ -77,6 +77,40 @@ static int cmd_green(const char* line, Ui* ui, Simulation* sim, Scenario* sc, Co
 }
 
 
+static int cmd_lanes(const char* line, Ui* ui, Simulation* sim, Scenario* sc, Config* cfg) {
+	Config tmp;
+	Simulation fresh;
+	int n[DIR_COUNT];
+	char msg[LOG_LINE_LEN];
+
+	if (sscanf(line, "%*s %d %d %d %d", &n[DIR_NORTH], &n[DIR_EAST], &n[DIR_SOUTH], &n[DIR_WEST]) != DIR_COUNT) {
+		ui_log(ui, "uzycie: lanes N E S W");
+		return 0;
+	}
+
+
+	tmp = *cfg;
+
+	if (!config_set_lanes(&tmp, n)) {
+		snprintf(msg, sizeof(msg), "wielkosc lini miedzy %d a %d", MIN_LANES, MAX_LANES);
+		ui_log(ui, msg);
+		return 0;
+	}
+	if (sim_init(&fresh, &tmp) == 0) {
+		ui_log(ui, "bledna konfiguracja");
+		return 0;
+	}
+	*cfg = tmp;
+	*sim = fresh;
+	sc->next = 0;
+
+	snprintf(msg, sizeof(msg), "nowe pasy: %d %d %d %d", n[DIR_NORTH], n[DIR_EAST], n[DIR_SOUTH], n[DIR_WEST]);
+	ui_log(ui, msg);
+
+	return 1;
+}
+
+
 
 
 int command_execute(const char* line, Ui* ui, Simulation* sim, Scenario* sc, Config* cfg) {
@@ -89,11 +123,17 @@ int command_execute(const char* line, Ui* ui, Simulation* sim, Scenario* sc, Con
 		else if (strcmp(command, "sc") == 0) {
 			return 1;
 		}
+		else if (strcmp(command, "load") == 0) {
+			return 1;
+		}
+		else if (strcmp(command, "save") == 0) {
+			return 1;
+		}
 		else if (strcmp(command, "green") == 0) {
-			return cmd_green(line, ui, sim, sc, cfg);;
+			return cmd_green(line, ui, sim, sc, cfg);
 		}
 		else if (strcmp(command, "lanes") == 0) {
-			return 1;
+			return cmd_lanes(line, ui, sim, sc, cfg);
 		}
 		else if (strcmp(command, "stats") == 0) {
 			cmd_stats(ui, sim);
